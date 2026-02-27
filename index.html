@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Competitive Intelligence Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="hero reveal">
+      <p class="eyebrow">Weekly Strategic Monitoring</p>
+      <h1>Competitive Intelligence Command Center</h1>
+      <p class="hero-copy">
+        Track competitor moves, decode strategic intent, and generate leadership-ready briefs in one cycle.
+      </p>
+      <div class="hero-chips">
+        <span>Parallel Competitor Analysis</span>
+        <span>Threat Scoring 1-5</span>
+        <span>Cycle-over-Cycle Trending</span>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <section class="panel setup-panel reveal" style="--delay: 90ms;">
+        <div class="panel-head">
+          <h2>Cycle Setup</h2>
+          <p>Define the operating context and strategic priorities.</p>
+        </div>
+
+        <form id="cycle-form" class="form-grid">
+          <label>
+            Company
+            <input type="text" id="company-name" placeholder="Northstar Analytics" required />
+          </label>
+
+          <label>
+            What You Do
+            <input type="text" id="company-desc" placeholder="B2B customer intelligence software" required />
+          </label>
+
+          <label>
+            Industry
+            <input type="text" id="industry" placeholder="Revenue Intelligence Platforms" required />
+          </label>
+
+          <label>
+            Cycle Date
+            <input type="date" id="cycle-date" required />
+          </label>
+
+          <label class="full-width">
+            Strategic Priorities (comma separated)
+            <textarea id="priorities" rows="3" placeholder="Pricing power, enterprise market share, AI product gaps, senior GTM talent retention"></textarea>
+          </label>
+
+          <div class="action-row full-width">
+            <button type="submit" class="primary-btn">Generate Weekly Brief</button>
+            <button type="button" id="copy-report" class="ghost-btn">Copy Markdown</button>
+          </div>
+        </form>
+
+        <p id="cycle-status" class="status-text">No report generated yet.</p>
+      </section>
+
+      <section class="panel competitor-panel reveal" style="--delay: 170ms;">
+        <div class="panel-head row">
+          <div>
+            <h2>Competitor Inputs</h2>
+            <p>Capture evidence, intent, and business impact for each competitor.</p>
+          </div>
+          <button type="button" id="add-competitor" class="secondary-btn">Add Competitor</button>
+        </div>
+        <div id="competitor-list" class="competitor-list"></div>
+      </section>
+    </section>
+
+    <section class="report-grid">
+      <article class="report-card reveal" style="--delay: 230ms;">
+        <h3>1. Executive Summary</h3>
+        <ul id="executive-summary" class="report-list"></ul>
+      </article>
+
+      <article class="report-card reveal" style="--delay: 260ms;">
+        <h3>2. Competitor Breakdown</h3>
+        <div id="competitor-breakdown" class="breakdown-list"></div>
+      </article>
+
+      <article class="report-card reveal matrix-card" style="--delay: 290ms;">
+        <h3>3. Positioning Matrix</h3>
+        <div class="matrix-shell">
+          <svg id="matrix-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <marker id="arrow-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z"></path>
+              </marker>
+            </defs>
+          </svg>
+          <div id="matrix-points" class="matrix-points"></div>
+          <div class="matrix-axis x-axis">Price Advantage</div>
+          <div class="matrix-axis y-axis">Product Differentiation</div>
+          <div class="quad quad-1">Premium Defenders</div>
+          <div class="quad quad-2">Differentiation Bets</div>
+          <div class="quad quad-3">Price Attackers</div>
+          <div class="quad quad-4">Lagging Value</div>
+        </div>
+      </article>
+
+      <article class="report-card reveal" style="--delay: 320ms;">
+        <h3>4. Threat Ranking</h3>
+        <ol id="threat-ranking" class="threat-list"></ol>
+      </article>
+
+      <article class="report-card reveal" style="--delay: 350ms;">
+        <h3>5. Strategic Recommendations</h3>
+        <div id="strategic-recommendations" class="recommendation-list"></div>
+      </article>
+
+      <article class="report-card reveal" style="--delay: 380ms;">
+        <h3>6. Appendix: Sources</h3>
+        <div id="appendix-sources" class="appendix-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <template id="competitor-template">
+    <article class="competitor-card">
+      <div class="card-head">
+        <h4>Competitor</h4>
+        <button type="button" class="remove-btn">Remove</button>
+      </div>
+
+      <label>
+        Name
+        <input type="text" data-field="name" placeholder="ApexSignal" />
+      </label>
+
+      <label>
+        Product Changes
+        <textarea rows="2" data-field="productChanges" placeholder="New enterprise AI forecasting module with usage-based pricing tier."></textarea>
+      </label>
+
+      <label>
+        Hiring Signals
+        <textarea rows="2" data-field="hiringSignals" placeholder="Hiring 14 product engineering roles and 6 strategic account executives."></textarea>
+      </label>
+
+      <label>
+        Traffic and Engagement Trend
+        <textarea rows="2" data-field="trafficTrend" placeholder="Blog releases up 40 percent month-over-month; webinar attendance rising in enterprise segment."></textarea>
+      </label>
+
+      <label>
+        Customer Sentiment
+        <select data-field="sentiment">
+          <option value="improving">Improving</option>
+          <option value="stable">Stable</option>
+          <option value="deteriorating">Deteriorating</option>
+        </select>
+      </label>
+
+      <label>
+        Strategic Moves
+        <textarea rows="2" data-field="strategicMoves" placeholder="Signed channel partnership with major CRM platform."></textarea>
+      </label>
+
+      <label>
+        Content and Positioning Shift
+        <textarea rows="2" data-field="positioningShift" placeholder="Messaging shifted from SMB automation to enterprise governance."></textarea>
+      </label>
+
+      <label>
+        Inferred Strategic Intent
+        <textarea rows="2" data-field="intent" placeholder="Win enterprise replacement deals by bundling governance with analytics."></textarea>
+      </label>
+
+      <label>
+        So What for Our Strategy
+        <textarea rows="2" data-field="impact" placeholder="Raises urgency to close our governance gap and harden enterprise pricing narrative."></textarea>
+      </label>
+
+      <div class="inline-grid">
+        <label>
+          Threat Score <span class="threat-value">3</span>/5
+          <input type="range" min="1" max="5" value="3" data-field="threat" />
+        </label>
+
+        <label>
+          Threat Trend
+          <select data-field="trend">
+            <option value="rising">Rising</option>
+            <option value="stable">Stable</option>
+            <option value="declining">Declining</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="inline-grid matrix-inputs">
+        <label>
+          Price Advantage X (-100 to 100)
+          <input type="number" min="-100" max="100" value="20" data-field="currentX" />
+        </label>
+        <label>
+          Product Differentiation Y (-100 to 100)
+          <input type="number" min="-100" max="100" value="20" data-field="currentY" />
+        </label>
+        <label>
+          Prior Cycle X
+          <input type="number" min="-100" max="100" value="10" data-field="previousX" />
+        </label>
+        <label>
+          Prior Cycle Y
+          <input type="number" min="-100" max="100" value="10" data-field="previousY" />
+        </label>
+      </div>
+
+      <label>
+        Sources (one URL per line)
+        <textarea rows="3" data-field="sources" placeholder="https://competitor.com/pricing&#10;https://competitor.com/blog/release-notes"></textarea>
+      </label>
+    </article>
+  </template>
+
+  <script src="./app.js"></script>
+</body>
+</html>
